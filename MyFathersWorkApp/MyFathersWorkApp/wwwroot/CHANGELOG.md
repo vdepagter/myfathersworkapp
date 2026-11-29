@@ -3,6 +3,14 @@
 What changed in each version of My Father's Work (Unofficial), newest first. The version number is shown at the
 bottom of Help, Settings and the pause menu. Shown in the app under Help > What's new.
 
+## v0.66.6.107 - 30 November 2026
+
+- Čeština! The menus and all three scenarios can now be played in Czech: choose Čeština under Language in Settings.
+  Players pick "pán" or "dáma" when they enter their names, so the story speaks of them correctly. The terms match
+  the Czech rulebook being prepared by the community, and town locations show their English name, e.g. "kostel
+  (Church)", to find them on the board. The Czech story has no narration yet. This is a first version: corrections
+  from Czech players are welcome.
+
 ## v0.66.6.106 - 26 November 2026
 
 - Getting ready for the Microsoft Store and Google Play. Help > What's new lists the latest versions in order again.
