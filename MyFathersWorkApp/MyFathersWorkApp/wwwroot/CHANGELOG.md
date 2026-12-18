@@ -16,6 +16,11 @@ bottom of Help, Settings and the pause menu. Shown in the app under Help > What'
   waits until you press Continue before Oliver starts reading. At the end of Generation III the popup says the game
   is over: only the End of the Generation (Maladjustments) still matters.
 
+## v0.66.6.108 - 18 December 2026
+
+- Android app: on a phone whose Android System WebView is too old (an Android 10 phone that never updated it, for
+  example), the app now explains how to update it in Google Play instead of staying on Loading.
+
 ## v0.66.6.107 - 30 November 2026
 
 - Čeština! The menus and all three scenarios can now be played in Czech: choose Čeština under Language in Settings.

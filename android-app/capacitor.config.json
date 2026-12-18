@@ -4,9 +4,11 @@
   "webDir": "www",
   "server": {
     "androidScheme": "https",
-    "hostname": "localhost"
+    "hostname": "localhost",
+    "errorPath": "webview-update.html"
   },
   "android": {
-    "backgroundColor": "#111111"
+    "backgroundColor": "#111111",
+    "minWebViewVersion": 95
   }
 }
