@@ -151,6 +151,9 @@ Gameplay_Generation_II;<b>GENERATION II:</b>
 Gameplay_Generation_III;<b>GENERATION III:</b>
 Gameplay_EndOfRound_Title;End of the Round
 Gameplay_EndOfRound_Content;The {{0=|Early Years|Middle Years|Late Years| }} of the {{1=|First Generation|Second Generation|Third Generation}} has ended.{{2=?|<br />Perform all End of Round actions.<br />Then, perform all Start of Round actions for the {{3=|Early Years|Middle Years|Late Years| }} before continuing.|<br />Perform all End of Round actions before continuing.}}
+Gameplay_EndOfRound_ContentFinal;The Late Years of the Third Generation has ended, and with it the game.<br />Perform the End of the Generation to see who gains Maladjustments: each one scores -3VP at Final Scoring. The other End of Round steps can be skipped.
+Gameplay_ShareAgain;All players may again view the Storybook.
+Gameplay_ShareAgainLead;Gather round, then continue: the story will be read aloud.
 Gameplay_ClickHereAfterBid;Click here after resolving the bid...
 Gameplay_ClickHereAfterVote;Click here after resolving the vote...
 Gameplay_EndOfGeneration_Title;End of Generation

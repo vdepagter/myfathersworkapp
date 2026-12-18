@@ -3,6 +3,19 @@
 What changed in each version of My Father's Work (Unofficial), newest first. The version number is shown at the
 bottom of Help, Settings and the pause menu. Shown in the app under Help > What's new.
 
+## v0.66.6.109 - 18 December 2026
+
+- A Time of War, from a play test at the table: each new world of the shifting timeline in Future Consequences is now
+  a page of its own, read by Oliver, before the round page. The Paradox token count at the end of Time Travel comes
+  before the End of Generation (which moves those tokens off your Experiments). The WARNING page before the End of
+  Generation is gone, as the popup after it said the same. Military Demands say you may refuse at a cost of 5VP;
+  "Science is Stressful" explains what "two legal pieces" means; the Technician shows the x1 symbol; the University
+  link leads to the errata note.
+- All scenarios: the End of Round button no longer has the old link text above it. The narration controls and the
+  jump-down button look like the app's other buttons. After a secret page, the first page everyone may see again
+  waits until you press Continue before Oliver starts reading. At the end of Generation III the popup says the game
+  is over: only the End of the Generation (Maladjustments) still matters.
+
 ## v0.66.6.107 - 30 November 2026
 
 - Čeština! The menus and all three scenarios can now be played in Czech: choose Čeština under Language in Settings.

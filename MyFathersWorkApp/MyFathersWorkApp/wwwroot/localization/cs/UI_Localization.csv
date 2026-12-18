@@ -147,6 +147,9 @@ Gameplay_Generation_II;<b>GENERACE II:</b>
 Gameplay_Generation_III;<b>GENERACE III:</b>
 Gameplay_EndOfRound_Title;Konec kola
 Gameplay_EndOfRound_Content;{{0=|Raná léta|Zralá léta|Pozdní léta| }} {{1=|první generace|druhé generace|třetí generace}} skončila.{{2=?|<br />Proveďte všechny akce konce kola.<br />Než budete pokračovat, proveďte všechny akce začátku kola {{3=|Raných let|Zralých let|Pozdních let| }}.|<br />Než budete pokračovat, proveďte všechny akce konce kola.}}
+Gameplay_EndOfRound_ContentFinal;Pozdní léta třetí generace skončila a s nimi i hra.<br />Proveďte kroky konce generace, abyste zjistili, kdo získá Poruchy (Maladjustment): každá z nich přinese při závěrečném bodování −3 VB. Ostatní kroky konce kola můžete přeskočit.
+Gameplay_ShareAgain;Všichni hráči se nyní opět mohou dívat do Knihy příběhů.
+Gameplay_ShareAgainLead;Shromážděte se a pokračujte: příběh bude předčítán nahlas.
 Gameplay_ClickHereAfterBid;Po vyhodnocení dražby pokračujte…
 Gameplay_ClickHereAfterVote;Po vyhodnocení hlasování pokračujte…
 Gameplay_EndOfGeneration_Title;Konec generace

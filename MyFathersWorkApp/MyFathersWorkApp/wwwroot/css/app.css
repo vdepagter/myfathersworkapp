@@ -211,3 +211,17 @@ code {
         animation: none;
     }
 }
+
+/* The board game's "x1" symbol (once per action) after a rule in the scenario text, e.g. the Technician */
+.mfw-once {
+    display: inline-block;
+    min-width: 1.9em;
+    padding: 0.05em 0.35em 0.1em;
+    border: 2px solid currentColor;
+    border-radius: 0.45em;
+    font-weight: bold;
+    font-size: 0.85em;
+    line-height: 1.1;
+    text-align: center;
+    vertical-align: 0.05em;
+}

@@ -156,6 +156,9 @@ public static class GlobalTags
     public const string Gameplay_Generation_III             = "Gameplay_Generation_III";
     public const string Gameplay_EndOfRound_Title           = "Gameplay_EndOfRound_Title";
     public const string Gameplay_EndOfRound_Content         = "Gameplay_EndOfRound_Content";
+    public const string Gameplay_EndOfRound_ContentFinal    = "Gameplay_EndOfRound_ContentFinal";
+    public const string Gameplay_ShareAgain                 = "Gameplay_ShareAgain";
+    public const string Gameplay_ShareAgainLead             = "Gameplay_ShareAgainLead";
     public const string Gameplay_ClickHereAfterBid          = "Gameplay_ClickHereAfterBid";
     public const string Gameplay_ClickHereAfterVote         = "Gameplay_ClickHereAfterVote";
     public const string Gameplay_EndOfGeneration_Title      = "Gameplay_EndOfGeneration_Title";

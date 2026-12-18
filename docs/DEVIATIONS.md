@@ -27,7 +27,17 @@ Details per branch: the "Ported" notes in `docs/ATOW_PORT_MAP.md` 2.1-2.8; sourc
 - Regal titles (Reign7c) are shown via `DisplayName` in later story text; player names, rankings and endings use the plain
   name. Endings use "The family" on a shared win (endings 1/5 then read "The family IV", as the source).
 - Martial end of round: Special Setup popup first, events with `Years` unchanged, then the end-of-round popup. Time Travel
-  end of Generation: one End of Generation popup, then `TimeEnd1` / `TimeEnd2`.
+  end of Generation: End of Generation popup, then `TimeEnd2`; `TimeEnd1` first and its End of Generation popup after the
+  count (source bug, playtest Dec 2026: the popup moves the Paradox tokens to the Quarters, and `TimeEnd1` then asked to
+  count the tokens left on the Experiments; Unity showed both at once).
+- Playtest Dec 2026 changes: the `Warwarn` WARNING page is skipped, its one extra sentence ("You will still choose a
+  completed Experiment to Store ...") is in the End of Generation popup that repeated the rest. Military Demands (Taking
+  Sides, Time Travel) say obeying is not forced and state the 5VP penalty also for the Lost variant (the source only
+  stated it for Military Service, although `TSBarracksPenalty` applies to both). The world descriptions of the shifting
+  timeline (Village Chronicle pages 17-22, source hub text of Warning2 / Warning3) are a narrated page of their own
+  (`WarningWorld`) before the page popup; the hub keeps the world's name and page. "Science is Stressful" explains "legal
+  pieces" (our reading of the rulebook: pieces that may take Perform Experiment, Self or Caretaker). The Technician's
+  "once per action" shows the board game's x1 symbol. The University link says "errata explanation".
 - Warning: `$search + 1` of the Middle end link is applied in `TimeWarp2`; the stable-timeline page 16 popup is shown after
   `WarningEvent2` and at the start of the Late Years while the Masterwork is open.
 - Small text fixes: source `;` written as " - ", "When the the round" -> "When the round", doubled line breaks around
