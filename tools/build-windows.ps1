@@ -172,7 +172,7 @@ foreach ($zip in $zips) { Write-Host "Done: $zip ($([math]::Round((Get-Item $zip
 
 if ($Publish) {
     $tag = "v$Version"
-    $notes = "Windows: offline version, code-signed by Open Source Developer Valentijn de Pagter. Unzip the whole folder and double-click MyFathersWork.exe - no installation or internet needed. See README.txt in the zip. Two downloads of the same app: the full version and -no-audio (no music, sound or narration, ~60 MB). Android: the APK is attached by the Android build of this tag."
+    $notes = "Windows: offline, code-signed. Unzip the whole folder and double-click MyFathersWork.exe - no installation or internet needed. See README.txt in the zip. Two downloads of the same app: the full version and -no-audio (no music, sound or narration, ~60 MB). Android: the APK is attached by the Android build of this tag."
     Write-Host "Publishing GitHub Release $tag..."
     gh release create $tag @zips --repo vdepagter/myfathersworkapp --target (git -C $repo rev-parse HEAD) --title "My Father's Work (Unofficial) $Version" --notes $notes
     if ($LASTEXITCODE) { throw "gh release create failed" }
