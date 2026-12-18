@@ -131,11 +131,14 @@ public static partial class TheCostOfDisease
         globalData.TheCostOfDiseaseVars.Gen3SetupShown = true;
         globalData.ActivePopup = new GameplayPopup(globalData, PopUpTitle.Setup, PopUpIcon.StartPlayerToken, PopUpButton.Confirm, GloomyGothic, string.Empty);
 
-        // Source compares the building expose value with <= 1 in Generation III (unlike > 0 at the end of Generation II)
+        // The buildings that were not exposed (expose value <= 0) stay in the evil town; Prosperity brings back the exposed
+        // ones (> 0, set aside at the end of Generation II). The source compared with <= 1 here, so a building exposed by
+        // one vote was both "thwarted" (BuildingsEnd) and still in town; a player reported that on BGG (thread 3738509).
+        // Fixed Dec 2026 (owner).
         string content = globalData.GetScenarioLocalizedTag("GloomyGothicSetup_Content")
                                    .FormatWithCondition(0, () => globalData.TheCostOfDiseaseVars.Society == Society.FraternityOfHunters)
                                    .FormatWithCondition(1, () => globalData.PlayersNum == 3);
-        content += BuildingTilesText(globalData, "GloomyGothicSetup_Content1", value => value <= 1);
+        content += BuildingTilesText(globalData, "GloomyGothicSetup_Content1", value => value <= 0);
         content += globalData.GetScenarioLocalizedTag("GloomyGothicSetup_Content2");
         globalData.ActivePopup.ReplaceDescription(content);
     }
@@ -158,7 +161,7 @@ public static partial class TheCostOfDisease
 
         string content = globalData.GetScenarioLocalizedTag("GloomyGothicLateSetup_Content")
                                    .FormatWithCondition(0, () => globalData.TheCostOfDiseaseVars.Society == Society.FraternityOfHunters);
-        content += BuildingTilesText(globalData, "GloomyGothicLateSetup_Content1", value => value <= 1);
+        content += BuildingTilesText(globalData, "GloomyGothicLateSetup_Content1", value => value <= 0);
         globalData.ActivePopup.ReplaceDescription(content);
     }
 

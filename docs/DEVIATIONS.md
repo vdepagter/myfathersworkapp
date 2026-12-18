@@ -66,7 +66,11 @@ Details per branch: the "Ported" notes in `docs/ATOW_PORT_MAP.md` 2.1-2.8; sourc
 
 ## Cost of Disease - known deviations / open questions
 
-- Gen III building tiles: Gloomy Gothic uses `BuildingsExposeValue <= 1`, Prosperity `> 0`. Looks inconsistent, but `<= 1` appears identically in every story version in the Unity project (earlier English edit, latest English, Spanish), so it was kept as the developer shipped it. The owner decided to keep it, but suspects it may be flawed.
+- Gen III building tiles: the buildings exposed in Gen II (`BuildingsExposeValue > 0`, "thwarted" and set aside in
+  `BuildingsEnd`) return in Prosperity; the ones not exposed (`<= 0`) stay in Gloomy Gothic. The source used `<= 1` for
+  Gloomy Gothic (in every story version in the Unity project), so a building exposed by one vote was both thwarted and
+  still in town; a player reported it on BGG ([3738509](https://boardgamegeek.com/thread/3738509), Jul 2026). Fixed to
+  `<= 0` (owner, Dec 2026); both setup popups now say which buildings stay or return.
 - "Still Wary" popup lists Wolves allies only (source always appended the first player due to an always-true condition).
 - Ties follow the rulebook (End of the Game): most points, then completed Masterwork, then most Estate Upgrades, else the family shares the win. Since Nov 2026 the Masterwork is ticked per player at score entry (`ScenarioVars.Masterworks`, `GameplayInputPopup.FieldToggle`); the old "Did X complete their Masterwork?" screen (`TieBreaker1`) is gone. Tie-breakers pick the winner without changing scores (the original app added +1 / the entered number to the score). Rankings (shared `FinalScoring`) give equal players the same place: the score, then Masterwork, then Estate Upgrades (when asked) separate them, so a shared win shows several "1st".
 - "A Return to Evil" keeps the end-of-generation prompt (source jumped straight to scoring).
