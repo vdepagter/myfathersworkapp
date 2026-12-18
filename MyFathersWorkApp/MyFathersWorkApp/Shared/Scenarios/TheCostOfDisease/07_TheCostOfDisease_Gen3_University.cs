@@ -383,7 +383,10 @@ public static partial class TheCostOfDisease
     {
         TheCostOfDiseaseVars vars = globalData.TheCostOfDiseaseVars;
 
-        if (vars.Killed)
+        // No player took the Secret to Immortality in Generation II (LifeCount 0): nobody holds an Immortality card, so
+        // there are no effects to show. The source showed them anyway, asking to discard cards that were never handed
+        // out (Renegade's patch notes list this as fixed, Oct 2022).
+        if (vars.Killed || vars.LifeCount == 0)
         {
             DeteriorationHub(globalData);
             return;

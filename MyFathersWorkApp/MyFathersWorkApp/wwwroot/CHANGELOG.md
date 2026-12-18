@@ -17,6 +17,8 @@ bottom of Help, Settings and the pause menu. Shown in the app under Help > What'
   you draw when, replacing an Estate Upgrade, several pieces on one Estate Location, the x1 symbol, and the Angry Mob
   and the start space of the Creepy Track. Rules questions about a scenario's own rules are not there (no spoilers):
   an "i" next to that rule on the round page opens them.
+- The Cost of Disease: the Effects of Immortality no longer ask you to discard Immortality cards when nobody took the
+  Secret to Immortality.
 - All scenarios: the End of Round button no longer has the old link text above it. The narration controls and the
   jump-down button look like the app's other buttons. After a secret page, the first page everyone may see again
   waits until you press Continue before Oliver starts reading. At the end of Generation III the popup says the game

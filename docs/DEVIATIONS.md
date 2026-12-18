@@ -80,4 +80,6 @@ Details per branch: the "Ported" notes in `docs/ATOW_PORT_MAP.md` 2.1-2.8; sourc
   Update discard line in "Escaping The Curse" is shown (source never set its `$tmmasterwork` flag, so it never showed);
   random draws are made where they become visible (factions, buildings, Fever cure rewards, Symposium target).
 - End of Generation texts of Gen II (`DevastationEndOfGeneration`, `HospitalEndOfGeneration`) are separate popups, as the official app shows them on their own screen.
+- The Effects of Immortality (Gen III University / No University) are skipped when nobody took the Secret to Immortality
+  in Gen II: there are no Immortality cards to discard (source bug; Renegade fixed it in Oct 2022, Dec 2026).
 - Not ported: sharing, 5-player games. The Endings Gallery replaces the original endings and achievements lists (see below).
