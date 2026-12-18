@@ -3,7 +3,8 @@
 Where this app knowingly differs from the official *My Father's Work* app, per scenario: bugs in the original stories
 that were fixed, ones that were kept as the official app shipped them, and open questions. Read the scenario's section
 before changing its code. A Time of War's full list of source bugs, with the owner's open questions, is
-[`ATOW_PORT_MAP.md`](ATOW_PORT_MAP.md) section 7.
+[`ATOW_PORT_MAP.md`](ATOW_PORT_MAP.md) section 7. What the community, the designer and the publisher's patch notes say about
+these items: [`COMMUNITY_SOURCES.md`](COMMUNITY_SOURCES.md).
 
 ## A Time of War - notes and deliberate deviations
 
