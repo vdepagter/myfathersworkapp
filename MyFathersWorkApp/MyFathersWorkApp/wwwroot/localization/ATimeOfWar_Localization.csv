@@ -559,7 +559,7 @@ Warning_Title;{{0=?|Peaceful Return|Not Again}}
 Gen3_Technician_Title;Technician
 Gen3_Technician_Content;When visiting the <b>Technician</b>, you may pay 1 basic Ingredient to gain the matching <b>Advanced Ingredient.</b> This trade can only be performed once per action. <span class="mfw-once" title="Once per action">x1</span>
 Gen3_Utopian_Title;Utopian Experiments
-Gen3_Utopian_Content;A new set of Experiments are available for players to complete. They may be drawn whenever any action would allow a player to draw new Experiments.
+Gen3_Utopian_Content;A new set of Experiments are available for players to complete. They may be drawn whenever any action would allow a player to draw new Experiments.<br /><i>Not at the Start of a Generation, which always draws one each from the A, B and C decks. At the Start of a Round (one Experiment from the deck of your choice), agree at your table whether they count.</i>
 Gen3_University_Title;<icon=StorybookToken> University
 Gen3_University_Content;When you visit this location, pay $1 to gain a Caretaker from Lost. 
 Gen3_University_ClickHere;Click here for the errata explanation.
@@ -578,7 +578,7 @@ Warning_Visit_Title;<icon=StorybookToken> Visit the {{0=|Park|Bank|Church|Town H
 Warning_Visit_Content;When a player completes an action at the <b>{{0=|Park|Bank|Church|Town Hall|Blacksmith|Bunker}}</b> location:
 Warning_Visit_ClickHere;Click here to change the world...
 Warning_UtopianWorld_Title;Utopian Experiments
-Warning_UtopianWorld_Content;A new set of Experiments are available for players to complete. They may be drawn whenever an action would allow a player to draw new Experiments.
+Warning_UtopianWorld_Content;A new set of Experiments are available for players to complete. They may be drawn whenever an action would allow a player to draw new Experiments.<br /><i>Not at the Start of a Generation, which always draws one each from the A, B and C decks. At the Start of a Round (one Experiment from the deck of your choice), agree at your table whether they count.</i>
 Warning_UtopianWorld_Content1;When the round is complete, 
 Warning_UtopianWorldEnd_ClickHere;click here to move to the next round...
 Warning_UtopianWorldEndLate_ClickHere;Click here at the End of the Generation for Final Scoring and to determine the Fate of the Town.

@@ -120,7 +120,8 @@ Every known difference from the official app (fixed source bugs, bugs kept as sh
 ## Help, Log Book and village name secrets
 
 - Help (`Pages/Help.razor`, main menu): the official app's tabs (How to use, Story Actions, End of Round, its text
-  kept) plus Setup, End of Generation, Secret pages, Bids and votes, and This app. Text in `UI_Localization.csv`
+  kept) plus Setup, End of Generation, Secret pages, Bids and votes, Rules FAQ (play-test questions, answers checked
+  against the rulebook, Dec 2026) and This app. Text in `UI_Localization.csv`
   (`Help_Tab_<Page>` label, `Help_<Page>` HTML); the page list is in the razor file.
 - Log Book (📖 in the header): see "Log Book" below.
 - Village name secrets (Help page, case sensitive, compared to `TownName`): Cost of Disease "Rage" / "Kraven" (evil

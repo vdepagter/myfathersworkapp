@@ -559,7 +559,7 @@ Warning_Title;{{0=?|Pokojný návrat|Zase ne!}}
 Gen3_Technician_Title;Mechanik
 Gen3_Technician_Content;Při návštěvě <b>mechanika (Technician)</b> můžete zaplatit 1 základní přísadu a získat odpovídající <b>pokročilou přísadu (Advanced Ingredient).</b> Tuto výměnu lze provést jen jednou za akci. <span class="mfw-once" title="Jednou za akci">x1</span>
 Gen3_Utopian_Title;Utopické experimenty
-Gen3_Utopian_Content;Hráči mohou dokončovat novou sadu experimentů – utopické experimenty (Utopian Experiments). Lze si je líznout pokaždé, když nějaká akce hráči umožní líznout si nové experimenty.
+Gen3_Utopian_Content;Hráči mohou dokončovat novou sadu experimentů – utopické experimenty (Utopian Experiments). Lze si je líznout pokaždé, když nějaká akce hráči umožní líznout si nové experimenty.<br /><i>Ne na začátku generace, kdy se vždy lízne po jednom z balíčků A, B a C. Zda platí i na začátku kola (jeden experiment z balíčku dle vlastní volby), se domluvte u stolu.</i>
 Gen3_University_Title;<icon=StorybookToken> Univerzita (University)
 Gen3_University_Content;Při návštěvě tohoto místa zaplaťte $1 a získejte správce (Caretaker) ze Ztracených (LOST). 
 Gen3_University_ClickHere;Vysvětlení erraty si přečtěte zde.
@@ -578,7 +578,7 @@ Warning_Visit_Title;<icon=StorybookToken> Návštěva {{0=|parku (Park)|banky (B
 Warning_Visit_Content;Když hráč dokončí akci <b>{{0=|v parku (Park)|v bance (Bank)|v kostele (Church)|na radnici (Town Hall)|v kovárně (Blacksmith)|v bunkru (Bunker)}}</b>:
 Warning_Visit_ClickHere;změňte zde svět…
 Warning_UtopianWorld_Title;Utopické experimenty
-Warning_UtopianWorld_Content;Hráči mohou dokončovat novou sadu experimentů – utopické experimenty (Utopian Experiments). Lze si je líznout pokaždé, když nějaká akce hráči umožní líznout si nové experimenty.
+Warning_UtopianWorld_Content;Hráči mohou dokončovat novou sadu experimentů – utopické experimenty (Utopian Experiments). Lze si je líznout pokaždé, když nějaká akce hráči umožní líznout si nové experimenty.<br /><i>Ne na začátku generace, kdy se vždy lízne po jednom z balíčků A, B a C. Zda platí i na začátku kola (jeden experiment z balíčku dle vlastní volby), se domluvte u stolu.</i>
 Warning_UtopianWorld_Content1;Až kolo skončí, 
 Warning_UtopianWorldEnd_ClickHere;přejděte zde do dalšího kola…
 Warning_UtopianWorldEndLate_ClickHere;Na konci generace přejděte k závěrečnému bodování a rozhodněte o osudu města.
