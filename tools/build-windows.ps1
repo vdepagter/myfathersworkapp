@@ -143,7 +143,7 @@ foreach ($ed in $editions) {
     $hasAudio = if ($ed -eq "NoAudio") { "false" } else { "true" }
     Set-Content (Join-Path $out "wwwroot\js\edition.js") "window.mfwEdition = { audio: $hasAudio, offline: false };" -Encoding utf8
 
-    $smartScreen = if ($Sign) { "MyFathersWork.exe is code-signed. Windows SmartScreen may still ask`r`n the first time while the certificate is new: More info > Run anyway." }
+    $smartScreen = if ($Sign) { "MyFathersWork.exe is code-signed. Windows SmartScreen may still ask`r`nthe first time while the certificate is new: More info > Run anyway." }
                    else { "Windows SmartScreen may warn about an unknown publisher the first time: More info > Run anyway." }
 
     @"
