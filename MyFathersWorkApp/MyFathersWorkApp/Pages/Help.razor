@@ -23,6 +23,15 @@
         else
         {
             @((MarkupString)GlobalData.GetLocalizedUITag("Help_" + _Page))
+            @if (_Page == "FAQ")
+            {
+                // The general rules clarifications (Shared/RuleNotes.cs); scenario ones sit behind an ⓘ in the game
+                foreach (string rule in RuleNotes.Faq)
+                {
+                    <p><b>@((MarkupString)GlobalData.GetLocalizedUITag("Rule_" + rule + "_Title"))</b><br/>@((MarkupString)GlobalData.GetLocalizedUITag("Rule_" + rule))</p>
+                }
+                @((MarkupString)GlobalData.GetLocalizedUITag("Help_FAQSources"))
+            }
         }
     </div>
 

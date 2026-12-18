@@ -225,3 +225,28 @@ code {
     text-align: center;
     vertical-align: 0.05em;
 }
+
+/* "i" after a round page section title: its rules clarifications (Shared/RuleNotes.cs). Global: the button is built
+   in code (Gameplay.razor RuleNoteButton), so scoped CSS does not reach it. */
+.rule-note-button {
+    display: inline-grid;
+    place-items: center;
+    width: 1.6em;
+    height: 1.6em;
+    margin-left: 0.45em;
+    padding: 0;
+    border: 1px solid #c9a35a;
+    border-radius: 50%;
+    background: rgba(18, 14, 10, 0.6);
+    color: #ffd27a;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-weight: bold;
+    font-size: 0.85em;
+    line-height: 1;
+    vertical-align: 0.1em;
+    cursor: pointer;
+}
+
+.rule-note-button:hover         { filter: brightness(1.3); }
+.rule-note-button:focus-visible { outline: 2px solid #c9a35a; outline-offset: 2px; }

@@ -224,13 +224,14 @@
                 int endIndex  = endSection ? hubSection.Elements.IndexOf(endOfRound!) : -1;
                 int leadIndex = endIndex > 0 && IsEndLinkLead(hubSection.Elements[endIndex - 1]) ? endIndex - 1 : -1;
                 <div class="@(hubSection.Main ? "main-panel" : "section-panel")" id="@(endSection ? "mfw-end-of-round" : null)">
+                    @{ string[] rules = RuleNotes.ForSection(hubSection.TitleTag); }
                     @if (hubSection.Main)
                     {
-                        <h3>@hubSection.Title.InsertImages().ProtectNames(GlobalData).AsMarkup()</h3>
+                        <h3>@hubSection.Title.InsertImages().ProtectNames(GlobalData).AsMarkup()@RuleNoteButton(rules)</h3>
                     }
                     else
                     {
-                        <h4>@hubSection.Title.InsertImages().ProtectNames(GlobalData).AsMarkup()</h4>
+                        <h4>@hubSection.Title.InsertImages().ProtectNames(GlobalData).AsMarkup()@RuleNoteButton(rules)</h4>
                     }
 
                     @for (int e = 0; e < hubSection.Elements.Count; e++)
@@ -322,6 +323,21 @@
 }
 
 <RevealPanel Visible="@_ShowReveal" Bid="@_RevealBid" GlobalData="@GlobalData" OnAccept="AcceptReveal" OnCancel="CancelReveal"/>
+
+@if (_RuleNotes != null)
+{
+    // Rules clarifications of a round page section (Shared/RuleNotes.cs); closing goes back to the page
+    <div class="share-again-overlay" @onclick="CloseRuleNotes">
+        <div class="share-again-panel rule-note-panel mfw-parchment mfw-zoom-in" role="dialog" @onclick:stopPropagation="true">
+            @foreach (string rule in _RuleNotes)
+            {
+                <p class="mfw-ink"><b>@((MarkupString)GlobalData.GetLocalizedUITag("Rule_" + rule + "_Title"))</b></p>
+                <p class="mfw-ink">@((MarkupString)GlobalData.GetLocalizedUITag("Rule_" + rule))</p>
+            }
+            <button class="mfw-button green" @onclick="CloseRuleNotes">@GlobalData.GetLocalizedUITag(GlobalTags.Settings_Close)</button>
+        </div>
+    </div>
+}
 
 @if (ShowShareAgain)
 {
@@ -854,6 +870,35 @@
         }
 
         StateHasChanged();
+    }
+
+    // ⓘ after a round page section title that has rules clarifications (Shared/RuleNotes.cs)
+    private string[]? _RuleNotes;
+
+    private RenderFragment RuleNoteButton(string[] rules) => builder =>
+    {
+        if (rules.Length == 0) return;
+        string label = GlobalData.GetLocalizedUITag("Rule_Open");
+        builder.OpenElement(0, "button");
+        builder.AddAttribute(1, "type", "button");
+        builder.AddAttribute(2, "class", "rule-note-button");
+        builder.AddAttribute(3, "aria-label", label);
+        builder.AddAttribute(4, "title", label);
+        builder.AddAttribute(5, "onclick", EventCallback.Factory.Create(this, () => OpenRuleNotes(rules)));
+        builder.AddContent(6, "i");
+        builder.CloseElement();
+    };
+
+    private void OpenRuleNotes(string[] rules)
+    {
+        Audio.PlayClick();
+        _RuleNotes = rules;
+    }
+
+    private void CloseRuleNotes()
+    {
+        Audio.PlayClick();
+        _RuleNotes = null;
     }
 
     // "All players may again view the Storybook": the first page everyone sees again after a secret one. Its narration

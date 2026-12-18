@@ -5,6 +5,7 @@ namespace MyFathersWorkApp;
 public class GameplayHubSection(GlobalData globalData, bool main, string titleTag)
 {
     public bool                  Main       { get; }      = main;
+    public string                TitleTag   { get; }      = titleTag; // RuleNotes.ForSection
     public string                Title      { get; private set; } = titleTag.Contains(GlobalTags.GameplayStartTag) ? globalData.GetLocalizedUITag(titleTag) : globalData.GetScenarioLocalizedTag(titleTag);
     public List<GameplayElement> Elements   { get; }      = new();
     public Func<bool>            ShouldShow { get; set; } = () => true;
