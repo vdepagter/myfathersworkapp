@@ -3,6 +3,11 @@
 What changed in each version of My Father's Work (Unofficial), newest first. The version number is shown at the
 bottom of Help, Settings and the pause menu. Shown in the app under Help > What's new.
 
+## v0.66.6.108 - 18 December 2026
+
+- Android app: on a phone whose Android System WebView is too old (an Android 10 phone that never updated it, for
+  example), the app now explains how to update it in Google Play instead of staying on Loading.
+
 ## v0.66.6.107 - 30 November 2026
 
 - Čeština! The menus and all three scenarios can now be played in Czech: choose Čeština under Language in Settings.

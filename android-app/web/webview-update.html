@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- Shown by Capacitor instead of the app when the phone's Android System WebView is older than
+     android.minWebViewVersion in capacitor.config.json (server.errorPath). Blazor (.NET 9) needs WebAssembly SIMD and
+     exception handling (Chrome 95+); the factory WebView of Android 10 (74) cannot even parse its JavaScript, so the
+     app would hang on Loading. Plain ES5 on purpose: this page must run in very old WebViews. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>My Father's Work (Unofficial)</title>
+<style>
+  html, body { margin: 0; background: #111111; color: #eadfc8; font-family: Georgia, "Times New Roman", serif; }
+  main { max-width: 34em; margin: 0 auto; padding: 2.5em 1.4em; line-height: 1.5; }
+  h1 { font-size: 1.45em; color: #f3e2b8; margin: 0 0 0.8em; }
+  p { margin: 0 0 1em; }
+  ol { padding-left: 1.3em; margin: 0 0 1.2em; }
+  li { margin-bottom: 0.5em; }
+  a.button { display: block; text-align: center; background: #2f6b3a; color: #fff; text-decoration: none;
+             padding: 0.85em 1em; border-radius: 0.4em; margin: 1.4em 0 0.8em; font-weight: bold; }
+  a.plain { color: #d9b86c; }
+  .small { font-size: 0.85em; color: #a99d86; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="t-title">Please update Android System WebView</h1>
+  <p id="t-why">This app runs inside the phone's Android System WebView, and the version on this phone is too old for it.</p>
+  <ol>
+    <li id="t-step1">Tap the button below. Google Play opens at Android System WebView.</li>
+    <li id="t-step2">Tap Update. (If you see Open instead, it is already up to date: update Google Chrome too.)</li>
+    <li id="t-step3">Open My Father's Work again.</li>
+  </ol>
+  <a class="button" id="t-button" href="market://details?id=com.google.android.webview">Update in Google Play</a>
+  <p class="small"><span id="t-noplay">No Google Play on this phone? Use</span>
+    <a class="plain" href="https://play.google.com/store/apps/details?id=com.google.android.webview">play.google.com</a>.</p>
+  <p class="small"><span id="t-found">Found:</span> <span id="version">?</span>. <span id="t-needed">Needed: version 95 or newer.</span></p>
+</main>
+<script>
+  (function () {
+    var m = /Chrome\/(\d+[\d.]*)/.exec(navigator.userAgent || "");
+    document.getElementById("version").textContent = m ? "WebView " + m[1] : (navigator.userAgent || "?");
+    var lang = null;
+    try { lang = window.localStorage.getItem("mfwLanguage"); } catch (e) { }
+    if (!lang && /^cs/i.test(navigator.language || "")) { lang = "cs"; }
+    if (lang !== "cs") { return; }
+    document.documentElement.lang = "cs";
+    var cs = {
+      "t-title": "Aktualizujte prosím Android System WebView",
+      "t-why": "Tato aplikace běží uvnitř komponenty Android System WebView a její verze v tomto telefonu je příliš stará.",
+      "t-step1": "Klepněte na tlačítko níže. Google Play otevře Android System WebView.",
+      "t-step2": "Klepněte na Aktualizovat. (Pokud vidíte Otevřít, je už aktuální: aktualizujte také Google Chrome.)",
+      "t-step3": "Znovu otevřete My Father's Work.",
+      "t-button": "Aktualizovat v Google Play",
+      "t-noplay": "Nemáte v telefonu Google Play? Použijte",
+      "t-found": "Nalezeno:",
+      "t-needed": "Potřeba: verze 95 nebo novější."
+    };
+    for (var id in cs) {
+      if (cs.hasOwnProperty(id)) { document.getElementById(id).textContent = cs[id]; }
+    }
+  })();
+</script>
+</body>
+</html>

@@ -14,6 +14,8 @@
   files and the precompressed .br/.gz copies are left out.
 - js/capacitor.js (@capacitor/core, run `npm install` in android-app first) and android-app/web/native.js (Back button)
   are added to index.html.
+- android-app/web/webview-update.html: the page Capacitor shows instead of the app when the phone's WebView is too old
+  for Blazor (android.minWebViewVersion, server.errorPath in capacitor.config.json; Android 10's factory WebView is 74).
 """
 import argparse
 import os
@@ -71,6 +73,8 @@ def main() -> int:
 
     shutil.copyfile(capacitor_js, os.path.join(OUT, "js", "capacitor.js"))
     shutil.copyfile(os.path.join(APP, "web", "native.js"), os.path.join(OUT, "js", "native.js"))
+    # Shown instead of the app on a WebView older than android.minWebViewVersion (capacitor.config.json server.errorPath)
+    shutil.copyfile(os.path.join(APP, "web", "webview-update.html"), os.path.join(OUT, "webview-update.html"))
 
     index = os.path.join(OUT, "index.html")
     with open(index, encoding="utf-8") as f:

@@ -26,6 +26,13 @@ website, and a clip that is not downloaded streams from there.
   Endings Gallery and the downloaded narration belong to that origin and package.
 - Back button (`web/native.js`): closes an open panel; in a game it opens (and closes) the pause menu; elsewhere it goes
   back a page; on the Main Menu the app goes to the background.
+- Android versions: `minSdkVersion` 24 (Android 7) and up, but what really counts is the **Android System WebView**
+  (Chrome on Android 7-9): Blazor (.NET 9) uses WebAssembly SIMD and exception handling, and its JavaScript uses
+  optional chaining, so it needs WebView 95 or newer. `android.minWebViewVersion` 95 + `server.errorPath` in
+  `capacitor.config.json` make Capacitor show `web/webview-update.html` (plain ES5, English/Czech, a Google Play link)
+  instead of the app on an older one. Tested 18 Dec 2026 on an Android 10 emulator (google_apis image, factory WebView
+  74, no Play Store): before, the app hung on Loading (`blazor.webassembly.js` SyntaxError); now that page shows. A
+  phone with Google Play updates its WebView by itself, so Android 10 phones normally run the app.
 - Version: `versionName` 0.66.6.&lt;revision&gt;, `versionCode` &lt;revision&gt; (`-PmfwRevision`, same revision as the website),
   so every build installs over the previous one and the downloads stay.
 
