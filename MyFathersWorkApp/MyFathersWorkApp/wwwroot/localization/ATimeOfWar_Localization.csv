@@ -27,7 +27,7 @@ TakingSides_PledgeMiddle_Content;The village is at a crossroads in this emerging
 TakingSides_Bonus_Title;{{0=| |Knowledge Bonus|Ingredient Bonus|Wealth Bonus}}
 TakingSides_Bonus_Content;At the {{1=?|End|end}} of the Generation, the player(s) with the most {{0=| |Knowledge cubes|Ingredients|money}}{{2=?| tokens}} in their possession will receive a gift.
 TakingSides_MilitaryDemands_Title;{{0=?|Military Demands|Military Service}}
-TakingSides_MilitaryDemands_Content;Before the end of the Generation, all players with a Caretaker on the Barracks must take an action at the Barracks to aide in the war effort. When you visit the Barracks, place your Caretaker into {{0=?|<b>Lost</b>|<b>your Quarters</b>}} as your action.<br /><br /><i>You are not forced to obey: if your Caretaker piece remains on the Barracks at the End of the Generation, you lose 5VP.</i>
+TakingSides_MilitaryDemands_Content;Before the end of the Generation, all players with a Caretaker on the Barracks must take an action at the Barracks to aide in the war effort. When you visit the Barracks, place your Caretaker into {{0=?|<b>Lost</b>|<b>your Quarters</b>}} as your action.<br /><br /><i>You may refuse, but a penalty follows at the End of the Generation if your Caretaker piece remains on the Barracks.</i>
 TakingSides_EndMiddle_Title;
 TakingSides_EndMiddle_ClickHere;Click here at the end of the round for a special event.
 TakingSides_EndLate_Title;
@@ -267,7 +267,7 @@ TimeTokens_Content;Though they had been destroyed (or fully decayed) before I co
 // ---Hub---;
 TimeTravel_Title;Tides of War 2
 TimeTravel_MilitaryDemands_Title;Military Demands
-TimeTravel_MilitaryDemands_Content;Before the end of the Generation, all players must take an action at the Barracks to aide in the war effort. You receive <b>no</b> benefit for this placement.<br /><br /><i>You are not forced to obey: if you do not have a piece of your color on the Barracks at the End of the Generation, you will <b>lose 5VP</b>.</i>
+TimeTravel_MilitaryDemands_Content;Before the end of the Generation, all players must take an action at the Barracks to aide in the war effort. You receive <b>no</b> benefit for this placement.<br /><br /><i>You may refuse, but a penalty follows at the End of the Generation if you do not have a piece of your color on the Barracks.</i>
 TimeTravel_Repair_Title;<icon=StorybookToken> Repair the Time Machine
 TimeTravel_Repair_Content;When taking the <b>Perform Experiment</b> action, a player may instead complete the requirements for a <b>Time Machine Repairs</b> Experiment. They gain the VP and bonus listed and then flip the card face-down. <br /><br />Once all <b>three</b> Repairs are completed, 
 TimeTravel_Repair_ClickHere;click here for a special message!

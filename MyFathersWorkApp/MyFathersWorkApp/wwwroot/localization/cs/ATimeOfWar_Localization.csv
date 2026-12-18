@@ -27,7 +27,7 @@ TakingSides_PledgeMiddle_Content;Vesnice stojí v nastupujícím konfliktu na ro
 TakingSides_Bonus_Title;{{0=| |Bonus za znalosti|Bonus za přísady|Bonus za bohatství}}
 TakingSides_Bonus_Content;Na {{1=?|konci|konci}} generace obdrží dar hráč (či hráči) s nejvíce {{0=| |kostičkami znalostí|přísadami|penězi}}{{2=?| v žetonech}}, které má u sebe.
 TakingSides_MilitaryDemands_Title;{{0=?|Požadavky armády|Vojenská služba}}
-TakingSides_MilitaryDemands_Content;Před koncem generace musí každý hráč, jehož správce (Caretaker) stojí v kasárnách (Barracks), provést akci v kasárnách (Barracks) na podporu válečného úsilí. Když navštívíte kasárna (Barracks), přesuňte jako svou akci svého správce {{0=?|<b>mezi Ztracené (LOST)</b>|<b>do svých komnat</b>}}.<br /><br /><i>Není to povinné: pokud vám však na konci generace zůstane správce v kasárnách (Barracks), ztratíte 5 VB.</i>
+TakingSides_MilitaryDemands_Content;Před koncem generace musí každý hráč, jehož správce (Caretaker) stojí v kasárnách (Barracks), provést akci v kasárnách (Barracks) na podporu válečného úsilí. Když navštívíte kasárna (Barracks), přesuňte jako svou akci svého správce {{0=?|<b>mezi Ztracené (LOST)</b>|<b>do svých komnat</b>}}.<br /><br /><i>Můžete odmítnout, ale pokud vám na konci generace zůstane správce v kasárnách (Barracks), čeká vás trest.</i>
 TakingSides_EndMiddle_Title;
 TakingSides_EndMiddle_ClickHere;Na konci kola přejděte ke zvláštní události.
 TakingSides_EndLate_Title;
@@ -267,7 +267,7 @@ TimeTokens_Content;Ačkoli ty výtvory byly zničeny (nebo zcela zetlely) dřív
 // ---Hub---;
 TimeTravel_Title;Cestování časem
 TimeTravel_MilitaryDemands_Title;Požadavky armády
-TimeTravel_MilitaryDemands_Content;Do konce generace musí všichni hráči provést akci v kasárnách (Barracks) na podporu válečného úsilí. Za toto umístění <b>nic</b> nezískáte.<br /><br /><i>Není to povinné: pokud však na konci generace nebudete mít v kasárnách (Barracks) žádnou figurku své barvy, <b>ztratíte 5 VB</b>.</i>
+TimeTravel_MilitaryDemands_Content;Do konce generace musí všichni hráči provést akci v kasárnách (Barracks) na podporu válečného úsilí. Za toto umístění <b>nic</b> nezískáte.<br /><br /><i>Můžete odmítnout, ale pokud na konci generace nebudete mít v kasárnách (Barracks) žádnou figurku své barvy, čeká vás trest.</i>
 TimeTravel_Repair_Title;<icon=StorybookToken> Oprava stroje času
 TimeTravel_Repair_Content;Při akci <b>Provést experiment</b> může hráč místo toho splnit požadavky jedné z karet <b>Oprav stroje času</b> (Time Machine Repairs). Získá uvedené VB a bonus a poté kartu otočí lícem dolů. <br /><br />Jakmile budou dokončeny všechny <b>tři</b> opravy, 
 TimeTravel_Repair_ClickHere;přečtěte si zde zvláštní zprávu!

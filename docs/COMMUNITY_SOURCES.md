@@ -64,7 +64,7 @@ still reported the Barracks not burning down in 1.5 and 1.6 ([2910460](https://b
 |---|---|---|
 | B5-B7 (Outpost / Barracks pages after the tea sabotage) | Patch notes: Gen 2 R3 "no prompt to turn to the page without an Outpost", "hub still talked about the Barracks after it burned" (fixed); RulesPal [barracks-removed-after-destroyed](https://rulespal.com/my-fathers-work/faq/barracks-removed-after-destroyed) (designer acknowledged, [25 Jul 2022](https://boardgamegeek.com/thread/2905713/article/40510817)) | Fixed in the port. |
 | Flags after the Barracks vote | RulesPal [barracks-vote-flag-tokens](https://rulespal.com/my-fathers-work/faq/barracks-vote-flag-tokens) (designer: each player gets the flag of their own vote; a mismatch is a bug) | Not checked against this report. |
-| B9 (hand the device to the Shield holder, nobody has it) | Patch notes: Gen 2 R3, fixed (how is not said) | Kept as shipped; the official fix may be worth copying. |
+| B9 (hand the device to the Shield holder, nobody has it) | Patch notes: Gen 2 R3, fixed (how is not said) | Fixed Dec 2026 (owner): without the token holder the device goes to the player with the fewest VP. |
 | B16 (Crown direction, 2 players) | Patch notes: Gen 3 R2 "Crown movement opposite to the text" (fixed); RulesPal [crown-icon-time-of-war](https://rulespal.com/my-fathers-work/faq/crown-icon-time-of-war) (unconfirmed reading) | Fixed in the port. |
 | B18 (Benevolence tie) | Patch notes: Gen 3 R3 "tie still awarded VP to one player; tied players should get nothing" (fixed) | Fixed in the port, same intent. |
 | Reign4b (Separatist ban lifted, hub still said they cannot enter town) | Patch notes: Gen 3 R3 (fixed) | Port hides the section when lifted (checked). |

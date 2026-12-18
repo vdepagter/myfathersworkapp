@@ -8,9 +8,10 @@ bottom of Help, Settings and the pause menu. Shown in the app under Help > What'
 - A Time of War, from a play test at the table: each new world of the shifting timeline in Future Consequences is now
   a page of its own, read by Oliver, before the round page. The Paradox token count at the end of Time Travel comes
   before the End of Generation (which moves those tokens off your Experiments). The WARNING page before the End of
-  Generation is gone, as the popup after it said the same. Military Demands say you may refuse at a cost of 5VP;
+  Generation is gone, as the popup after it said the same. Military Demands say you may refuse, at a penalty later;
   "Science is Stressful" explains what "two legal pieces" means; the Technician shows the x1 symbol; the University
-  link leads to the errata note. Utopian Experiments say when they can be drawn.
+  link leads to the errata note. Utopian Experiments say when they can be drawn. When nobody holds the Shield (or
+  Sickle) token, the sabotage in Generation II goes to the player with the fewest VP instead of nobody.
 - Help has a new Rules FAQ tab with general rules questions from play tests, answered from the rulebook and the
   designer's rulings: Knowledge cubes as Resources, $1 on an occupied Location, Stored Experiments, which Experiments
   you draw when, replacing an Estate Upgrade, several pieces on one Estate Location, the x1 symbol, and the Angry Mob

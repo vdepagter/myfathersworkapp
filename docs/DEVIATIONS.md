@@ -21,10 +21,9 @@ Details per branch: the "Ported" notes in `docs/ATOW_PORT_MAP.md` 2.1-2.8; sourc
   random passage in the click/close callback. Hidden thresholds (`$commtrigger`, `$total`) are only drawn when the counts
   do not decide them already. Once-per-game "sticky" passages use one fixed index.
 - Fixed source bugs: B5-B7 (afternoon tea sabotage pages / state), B14 (Royal Advisor first-visit text), B16 (2-player
-  CoW left/right), B18 (decree tie rewards nobody), B19 (random paradox only after a release), B20 (Paradox3b end-of-round
-  popup), B21 (University "pay $1" in Warning), B29 (town-name override applied in every case, "debug" text dropped).
-- Kept as shipped: B1 (GunsAnnouncement unreachable), B4 (TowardsWar text), B8, B9 (figure-token holder may not exist),
-  B10 (duel death on 1 of 5), B11, B17 (Church "X/X/X"), B22, B24, B30 (Time Machine -5VP only on the Time Travel path).
+  CoW left/right), B18 (decree tie rewards nobody), B19 (random paradox only after a release), B9 (nobody holds the figure token: the sabotage device goes to the player with the fewest VP; Renegade fixed it too,
+  Dec 2026), B20 (Paradox3b end-of-round popup), B21 (University "pay $1" in Warning), B29 (town-name override applied in every case, "debug" text dropped).
+- Kept as shipped: B1 (GunsAnnouncement unreachable), B4 (TowardsWar text), B8, B10 (duel death on 1 of 5), B11, B17 (Church "X/X/X"), B22, B24, B30 (Time Machine -5VP only on the Time Travel path).
 - Regal titles (Reign7c) are shown via `DisplayName` in later story text; player names, rankings and endings use the plain
   name. Endings use "The family" on a shared win (endings 1/5 then read "The family IV", as the source).
 - Martial end of round: Special Setup popup first, events with `Years` unchanged, then the end-of-round popup. Time Travel
@@ -33,8 +32,9 @@ Details per branch: the "Ported" notes in `docs/ATOW_PORT_MAP.md` 2.1-2.8; sourc
   count the tokens left on the Experiments; Unity showed both at once).
 - Playtest Dec 2026 changes: the `Warwarn` WARNING page is skipped, its one extra sentence ("You will still choose a
   completed Experiment to Store ...") is in the End of Generation popup that repeated the rest. Military Demands (Taking
-  Sides, Time Travel) say obeying is not forced and state the 5VP penalty also for the Lost variant (the source only
-  stated it for Military Service, although `TSBarracksPenalty` applies to both). The world descriptions of the shifting
+  Sides, Time Travel) say players may refuse, with a penalty at the End of the Generation, in both variants (the source
+  only mentioned a penalty for Military Service, although `TSBarracksPenalty` applies to both). The amount (5VP) is no
+  longer told in advance (owner, Dec 2026: other penalties are not announced either). The world descriptions of the shifting
   timeline (Village Chronicle pages 17-22, source hub text of Warning2 / Warning3) are a narrated page of their own
   (`WarningWorld`) before the page popup; the hub keeps the world's name and page. "Science is Stressful" explains "legal
   pieces" (our reading of the rulebook: pieces that may take Perform Experiment, Self or Caretaker). The Technician's
