@@ -3,6 +3,28 @@
 What changed in each version of My Father's Work (Unofficial), newest first. The version number is shown at the
 bottom of Help, Settings and the pause menu. Shown in the app under Help > What's new.
 
+## v0.66.6.109 - 18 December 2026
+
+- A Time of War, from a play test at the table: each new world of the shifting timeline in Future Consequences is now
+  a page of its own, read by Oliver, before the round page. The Paradox token count at the end of Time Travel comes
+  before the End of Generation (which moves those tokens off your Experiments). The WARNING page before the End of
+  Generation is gone, as the popup after it said the same. Military Demands say you may refuse, at a penalty later;
+  "Science is Stressful" explains what "two legal pieces" means; the Technician shows the x1 symbol; the University
+  link leads to the errata note. Utopian Experiments say when they can be drawn. When nobody holds the Shield (or
+  Sickle) token, the sabotage in Generation II goes to the player with the fewest VP instead of nobody.
+- Help has a new Rules FAQ tab with general rules questions from play tests, answered from the rulebook and the
+  designer's rulings: Knowledge cubes as Resources, $1 on an occupied Location, Stored Experiments, which Experiments
+  you draw when, replacing an Estate Upgrade, several pieces on one Estate Location, the x1 symbol, and the Angry Mob
+  and the start space of the Creepy Track. Rules questions about a scenario's own rules are not there (no spoilers):
+  an "i" next to that rule on the round page opens them.
+- The Cost of Disease: the Effects of Immortality no longer ask you to discard Immortality cards when nobody took the
+  Secret to Immortality. In Generation III, a building you exposed by a single vote no longer stays in a gloomy town,
+  and the setup says which buildings stay or return.
+- All scenarios: the End of Round button no longer has the old link text above it. The narration controls and the
+  jump-down button look like the app's other buttons. After a secret page, the first page everyone may see again
+  waits until you press Continue before Oliver starts reading. At the end of Generation III the popup says the game
+  is over: only the End of the Generation (Maladjustments) still matters.
+
 ## v0.66.6.108 - 18 December 2026
 
 - Android app: on a phone whose Android System WebView is too old (an Android 10 phone that never updated it, for

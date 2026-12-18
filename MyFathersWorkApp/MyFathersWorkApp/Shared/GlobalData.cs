@@ -274,8 +274,12 @@ public partial class GlobalData
         };
     }
 
+    // The Late Years of Generation III end the game (Gameplay_EndOfRound_ContentFinal): the rulebook still has the End of
+    // the Generation performed (its Maladjustments score -3VP), but the other End of Round steps change nothing any more
     public void ShowEndOfRoundPopUp(Action<GlobalData> nextCallback)
     {
+        bool finalRound = Generation == Generation.Third && Years == Years.Late;
+
         ActivePopup = new GameplayPopup(this, PopUpTitle.EndOfRound, PopUpIcon.MFWlogo, PopUpButton.Confirm, _ =>
             {
                 Generation prevGeneration = Generation;
@@ -294,7 +298,7 @@ public partial class GlobalData
                 else ActiveHub!.SetSubtitle(Years);
 
                 nextCallback(this);
-            }, GlobalTags.Gameplay_EndOfRound_Content,
+            }, finalRound ? GlobalTags.Gameplay_EndOfRound_ContentFinal : GlobalTags.Gameplay_EndOfRound_Content,
             content => content.FormatWithIndex(3, (int)Years + 1)
                               .FormatWithCondition(2, () => Years is Years.Early or Years.Middle)
                               .FormatWithIndex(1, (int)Generation)

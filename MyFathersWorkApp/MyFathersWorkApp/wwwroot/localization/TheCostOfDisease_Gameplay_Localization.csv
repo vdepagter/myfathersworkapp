@@ -38,7 +38,7 @@ FeverServe2_0_Content;Each player <b>gains a SERVANT from LOST</b> and places it
 FeverServe2_1_Content; Turn to page <b>{{0=?|2|3}}</b> of the Village Chronicle. {{1=?|{{2=...|Oliver|James|Olivia|...}} gains 1VP.}}
 // ---FeverHeart---;
 FeverHeart_Content;Count up all the <icon=S1_HeartToken> tokens collected by ALL players. Please enter the total number here:
-FeverHeart_0_Content;Now count up the <icon=S1_HeartToken> tokens collected by each indivdual player. The player(s) with the most <icon=S1_HeartToken> tokens gains <b>5VP</b>. <i>(All tied players gain this bonus.)</i>
+FeverHeart_0_Content;Now count up the <icon=S1_HeartToken> tokens collected by each individual player. The player(s) with the most <icon=S1_HeartToken> tokens gains <b>5VP</b>. <i>(All tied players gain this bonus.)</i>
 FeverHeart2_Content;The player with the most <icon=S1_HeartToken> tokens will keep <b>1 <icon=S1_HeartToken></b> in their Quarters and return all other tokens to the box. All other players return <b>all</b> of their <icon=S1_HeartToken> tokens to the box. <i>If there is a tie, the player <b>later in turn order</b> this round receives the <icon=S1_HeartToken> token.</i>
 FeverHeart2_0_Content;The player with the <icon=S1_HeartToken> Token is:
 FeverHeart2_1_Content;Remove all player pieces from the board and Perform the End of a Generation. Return all <b>Dubious Bartering</b> cards to the box. Return any remaining <icon=StorybookToken> tokens to the supply.
@@ -178,7 +178,7 @@ GloomyGothic_GiftOfSpawning_Content;At the end of the Generation, the player wit
 // ---Setup---;
 GloomyGothicSetup_Content;{{0=?|<b>Turn to Page 16 of the Village Chronicle.</b> Return the <icon=AngryMob_Icon> token to 1 space to the left of the Suspicion Marker. <i>Pass the Starting Player token as normal.</i>|<b>Turn to Page 18 of the Village Chronicle.</b> Retrieve the <b>Spawning Pods</b> Vanity Estate Upgrade and place it near the game board. Return the <icon=AngryMob_Icon> token to 1 space to the left of the Suspicion Marker. <i>Pass the Starting Player token as normal.</i>}}{{1=?| Then, since this is a 3 player game, pass the starting player marker clockwise 1 additional time.}}<br /><br />
 GloomyGothicSetup_Content1;Place the {{0=| |Hardware Store|Wire Service|Book Store|Warehouse|Pet Store}} tile over spot {{1=|A|B|C}} on the Village Chronicle.<br />
-GloomyGothicSetup_Content2;<br />Return all other Building tiles to the scenario box.
+GloomyGothicSetup_Content2;<br />Return all other Building tiles to the scenario box. <i>Only the buildings you did not expose in Generation II stay in town.</i>
 GloomyGothicLateSetup_Content;Temporarily remove all Building tiles and turn to <b>page {{0=?|15|17}}</b> of the Village Chronicle. Then, return the Building tiles to their proper locations.<br /><br />
 GloomyGothicLateSetup_Content1;<i>Place the {{0=| |Hardware Store|Wire Service|Book Store|Warehouse|Pet Store}} tile over spot {{1=|A|B|C}} on the Village Chronicle.</i><br />
 // ---Intro---;
@@ -235,7 +235,7 @@ Prosperity_MonsterSpawn_Content;The Town Hall of the village has been transforme
 ProsperitySetup_Content;Turn to page <b>17</b> of the Village Chronicle. Place the Suspicion Marker on space <b>{{0=...|2|3|4|...}}</b> and the <icon=AngryMob_Icon> token one space to the left. <i>Pass the Starting Player token as normal.</i>{{1=?| Then, since this is a 3 player game, pass the starting player marker clockwise 1 additional time.}}<br /><br />Place a <icon=Storybook> token directly on top of the <icon=AngryMob_Icon> token.<br /><br /><b>SPECIAL SETUP</b><br />
 ProsperitySetup_Content1;Turn to page <b>15</b> of the Village Chronicle. Place the 2 <b>Engineering Master's Study</b> tiles into play near the other Vanity Estate Upgrades. The Suspicion Marker remains in the same space and the <icon=AngryMob_Icon> token is reset 1 space to the left. <i>Pass the Starting Player token as normal.</i>{{1=?| Then, since this is a 3-player game, pass the starting player marker clockwise 1 additional time.}}<br /><br />
 ProsperitySetup_Content2;Place the {{0=| |Hardware Store|Wire Service|Book Store|Warehouse|Pet Store}} tile over spot {{1=|A|B|C}} on the Village Chronicle.<br />
-ProsperitySetup_Content3;<br />Return all other Exposed Building tiles to the scenario box.
+ProsperitySetup_Content3;<br />Return all other Exposed Building tiles to the scenario box. <i>Only the buildings you exposed in Generation II return to town.</i>
 ProsperityReturnToEvil_Content;Place all Suspicious Building tiles nearby, then turn to page <b>18</b> of the Village Chronicle.<br /><br />Return the <b>Engineering Master's Study</b> Estate Upgrade to the scenario box.<br /><br />
 ProsperityReturnToEvil_Content1;Place all Suspicious Building tiles nearby, return the <icon=Creepy_Icon> token on the Farmer's Market to the scenario box, then turn to page <b>18</b> of the Village Chronicle.<br /><br /><b>SPECIAL SETUP</b><br />Return all <icon=Creepy_Icon> tokens from player Estates to the scenario box. Remove the Storybook token from the <icon=Creepy_Icon> Track.<br /><br />
 // ---Intro---;

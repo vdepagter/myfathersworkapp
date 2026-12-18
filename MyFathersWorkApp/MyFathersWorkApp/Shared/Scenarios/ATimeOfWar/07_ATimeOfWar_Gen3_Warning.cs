@@ -33,8 +33,9 @@ public static partial class ATimeOfWar
         // Early Years: Technician, Utopian Experiments, University (with the end-of-round link)
         AddUtopianSections(globalData, () => early, () => early, () => early, Warning_0);
 
-        // Middle / Late Years in a shifting timeline: the current world (drawn on WarningWorldSetup; nothing is shown
-        // before it is drawn, so the hub never draws)
+        // Middle / Late Years in a shifting timeline: the current world (drawn on WarningWorld; nothing is shown before it
+        // is drawn, so the hub never draws). Its description is a narrated page of its own before the round page since
+        // the playtest of Dec 2026 (WarningWorld; in the source it was part of the hub); the hub keeps its name and page.
         if (!early && !stable && world != 0)
         {
             int index = world - _WORLDS[0];
@@ -42,9 +43,7 @@ public static partial class ATimeOfWar
             const string       worldSection = "World";
             GameplayHubSection worldPanel   = globalData.ActiveHub.AddSection(worldSection);
             worldPanel.FormatTitle(title => title.FormatWithIndex(0, index));
-            worldPanel.AddNextContent(world, worldSection, false, content => content
-                                                                         .FormatWithCondition(0, () => late)
-                                                                         .FormatWithIndex(1, vars.Flavor("Warning#" + _WORLD_BANK + "#" + vars.WorldShifts, 2)));
+            worldPanel.AddDefaultContent(worldSection, content => content.FormatWithReplacement(0, world.ToString()));
 
             const string       stressfulSection = "Stressful";
             GameplayHubSection stressful        = globalData.ActiveHub.AddSection(stressfulSection);
@@ -289,8 +288,27 @@ public static partial class ATimeOfWar
             content => content.FormatWithCondition(0, () => globalData.PlayersNum == 3));
     }
 
+    // A new world: its description (in the source the hub text of Warning2 / Warning3), then the page to turn to. The world
+    // is drawn here, where it becomes visible, from the pages other than the previous world.
+    private static void WarningWorld(GlobalData globalData)
+    {
+        ATimeOfWarVars vars  = Vars(globalData);
+        int            world = vars.World != 0 ? vars.World : vars.RandomElement(_WORLDS.Where(page => page != vars.PreviousWorld).ToList(), _RND_WORLD + Math.Min(vars.WorldShifts, 9));
+        bool           late  = WarningYears(globalData) == Years.Late;
+
+        globalData.SaveToUndo();
+        vars.World = world;
+
+        globalData.ActiveWindow = new GameplayWindow(globalData);
+        globalData.ActiveWindow.AddDefaultTitle(title => title.FormatWithIndex(0, world - _WORLDS[0]));
+        globalData.ActiveWindow.AddNextContent(world, false, content => content
+                                                                       .FormatWithCondition(0, () => late)
+                                                                       .FormatWithIndex(1, vars.Flavor("Warning#" + _WORLD_BANK + "#" + vars.WorldShifts, 2)));
+        globalData.ActiveWindow.AddClickHereToContinue(WarningWorldSetup);
+    }
+
     // Originally the setupStyle block of Warning2 / Warning3 ("Turn to page {$cont}"), shown whenever a new world appears.
-    // The world is drawn here, where it becomes visible, from the pages other than the previous world.
+    // The world was drawn on WarningWorld (a game saved here before that page existed draws it here).
     private static void WarningWorldSetup(GlobalData globalData)
     {
         ATimeOfWarVars vars  = Vars(globalData);
@@ -316,7 +334,7 @@ public static partial class ATimeOfWar
         globalData.ActivePopup = new GameplayPopup(globalData, PopUpTitle.Setup, PopUpIcon.VillageChronicleCover, PopUpButton.Confirm, Warning);
     }
 
-    // The previous world disappears; the next one is drawn on WarningWorldSetup
+    // The previous world disappears; the next one is drawn on WarningWorld
     private static void ShiftWorld(GlobalData globalData)
     {
         ATimeOfWarVars vars = Vars(globalData);
@@ -340,7 +358,7 @@ public static partial class ATimeOfWar
         globalData.ActiveWindow.AddClickHereToContinue(TimeWarp1st);
     }
 
-    // The source draws the first world ($cont) here; it is drawn on WarningWorldSetup, where the page is shown
+    // The source draws the first world ($cont) here; it is drawn on WarningWorld, where it is shown
     private static void TimeWarp1st(GlobalData globalData)
     {
         globalData.SaveToUndo();
@@ -362,7 +380,7 @@ public static partial class ATimeOfWar
     private static void WarningMaybe_0(GlobalData globalData)
     {
         globalData.SaveToUndo();
-        globalData.ActivePopup = new GameplayPopup(globalData, PopUpTitle.SpecialSetup, PopUpIcon.S3_ModernExperiment, PopUpButton.Confirm, WarningWorldSetup);
+        globalData.ActivePopup = new GameplayPopup(globalData, PopUpTitle.SpecialSetup, PopUpIcon.S3_ModernExperiment, PopUpButton.Confirm, WarningWorld);
     }
 
     #endregion End of the Early Years
@@ -398,7 +416,7 @@ public static partial class ATimeOfWar
     private static void TimeWarpNext(GlobalData globalData)
     {
         if (TimeShiftLimitReached(globalData)) WarningEvent2(globalData);
-        else WarningWorldSetup(globalData);
+        else WarningWorld(globalData);
     }
 
     // Originally $search >= $total ($total: 6 - 10 minus 3 / 2 / 1 for 2 / 3 / 4 players). The limit is only drawn when
@@ -436,7 +454,7 @@ public static partial class ATimeOfWar
 
             if (vars.MetGentleman) OldManToken(data);
             else if (vars.TimelineStable) WarningStableSetup(data);
-            else WarningWorldSetup(data);
+            else WarningWorld(data);
         });
     }
 
@@ -512,7 +530,7 @@ public static partial class ATimeOfWar
     private static void OldManNext(GlobalData globalData)
     {
         if (Vars(globalData).TimelineStable) WarningStableSetup(globalData);
-        else WarningWorldSetup(globalData);
+        else WarningWorld(globalData);
     }
 
     #endregion Old man's letter

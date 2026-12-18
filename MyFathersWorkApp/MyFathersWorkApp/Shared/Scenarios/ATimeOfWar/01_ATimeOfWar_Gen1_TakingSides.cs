@@ -61,7 +61,9 @@ public static partial class ATimeOfWar
         GameplayHubSection military        = globalData.ActiveHub.AddSection(militarySection);
         military.ReplaceShouldShow(() => militaryShown);
         military.FormatTitle(title => title.FormatWithCondition(0, () => harsh));
-        military.AddDefaultContent(militarySection, content => content.FormatWithCondition(0, () => harsh).FormatWithCondition(1, () => !harsh));
+        // The 5VP penalty applies with both variants (TSBarracksPenalty); the source only stated it for Military Service.
+        // Both now say obeying is not forced (playtest Dec 2026).
+        military.AddDefaultContent(militarySection, content => content.FormatWithCondition(0, () => harsh));
 
         const string       endMiddleSection = "EndMiddle";
         GameplayHubSection endMiddle        = globalData.ActiveHub.AddSection(endMiddleSection);
@@ -588,11 +590,13 @@ public static partial class ATimeOfWar
 
         if (ForcedWar(globalData) is int forced) vars.War = forced;
 
-        if (War(globalData) == 1) Warwarn(globalData);
+        if (War(globalData) == 1) GenerationOneDevEnd(globalData);
         else GenerationOneWarEnd(globalData);
     }
 
-    // War == 1: the town will be destroyed (-> Time Travel)
+    // War == 1: the town will be destroyed (-> Time Travel). No longer shown (playtest Dec 2026): the source's WARNING page
+    // said the same as the End of Generation popup right after it, which now holds its one extra sentence
+    // (GenerationOneDevEnd_Content). Kept for games saved on this screen.
     private static void Warwarn(GlobalData globalData)
     {
         globalData.SaveToUndo();

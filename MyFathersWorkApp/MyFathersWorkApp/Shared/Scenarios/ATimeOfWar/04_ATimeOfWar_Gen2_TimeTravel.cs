@@ -575,7 +575,7 @@ public static partial class ATimeOfWar
     private static void TTBarracksPenaltyCheck(GlobalData globalData)
     {
         if (Vars(globalData).Barracks == ExtendedBool.False) TTBarracksPenalty(globalData);
-        else TimeTravelGenerationEnd(globalData);
+        else TimeEndNext(globalData);
     }
 
     private static void TTBarracksPenalty(GlobalData globalData)
@@ -584,12 +584,21 @@ public static partial class ATimeOfWar
         globalData.ActiveWindow = new GameplayWindow(globalData);
         globalData.ActiveWindow.AddDefaultTitle();
         globalData.ActiveWindow.AddDefaultContent();
-        globalData.ActiveWindow.AddClickHereToContinue(TimeTravelGenerationEnd);
+        globalData.ActiveWindow.AddClickHereToContinue(TimeEndNext);
     }
 
-    // End of Generation text of TimeEnd1 / TimeEnd2 (identical in both; Unity S_OnEndOfGeneration overlay, shown before
-    // the passage). Which passage follows (originally the once-per-game $TTBarracksPenaltynextPsg) is drawn when the
-    // popup is closed, so mirror mode asks once the official app shows it.
+    // Which passage follows (originally the once-per-game $TTBarracksPenaltynextPsg). Unity shows the End of Generation
+    // overlay over the passage, so the draw is visible right away (mirror mode asks here).
+    private static void TimeEndNext(GlobalData globalData)
+    {
+        Vars(globalData).RandomElement([TimeEnd1, TimeTravelGenerationEnd], _RND_TIME_END).Invoke(globalData);
+    }
+
+    // End of Generation text of TimeEnd1 / TimeEnd2 (identical in both; Unity S_OnEndOfGeneration overlay, shown with the
+    // passage). Before TimeEnd2. TimeEnd1 shows it after its count instead (TimeEnd1Altered / TimeEnd1Normal): the
+    // popup moves the Paradox tokens off the Experiments, and TimeEnd1 then asked to count the tokens left on them
+    // (source bug, playtest Dec 2026). The draw on closing repeats the one of TimeEndNext (same index), so a game saved
+    // on this popup before the change still goes on as drawn.
     private static void TimeTravelGenerationEnd(GlobalData globalData)
     {
         globalData.SaveToUndo();
@@ -606,7 +615,23 @@ public static partial class ATimeOfWar
         globalData.ActiveWindow = new GameplayWindow(globalData);
         globalData.ActiveWindow.AddDefaultTitle();
         globalData.ActiveWindow.AddDefaultContent();
-        globalData.ActiveWindow.AddNextContentWithLinks(1, [WarningIntro, Paradoxical], true, content => content.FormatWithReplacement(0, dox.ToString()));
+        globalData.ActiveWindow.AddNextContentWithLinks(1, [TimeEnd1Altered, TimeEnd1Normal], true, content => content.FormatWithReplacement(0, dox.ToString()));
+    }
+
+    // The End of Generation after the count of TimeEnd1: at least $dox tokens -> Future Consequences
+    private static void TimeEnd1Altered(GlobalData globalData)
+    {
+        globalData.SaveToUndo();
+        globalData.ActivePopup = new GameplayPopup(globalData, PopUpTitle.EndOfGeneration, PopUpIcon.MFWlogo, PopUpButton.Confirm, WarningIntro,
+            "TimeTravelGenerationEnd_Content");
+    }
+
+    // Fewer tokens -> You Cant Stop Progress
+    private static void TimeEnd1Normal(GlobalData globalData)
+    {
+        globalData.SaveToUndo();
+        globalData.ActivePopup = new GameplayPopup(globalData, PopUpTitle.EndOfGeneration, PopUpIcon.MFWlogo, PopUpButton.Confirm, Paradoxical,
+            "TimeTravelGenerationEnd_Content");
     }
 
     // Time Machine repaired -> You Cant Stop Progress, else Future Consequences

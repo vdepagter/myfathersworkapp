@@ -138,6 +138,26 @@ mirror-mode Martial -> Reign run from a Gen I save.
 - **Fix:** `Path` is set in `WitchHuntSetup` (once, at the start of Generation I), not in the hub. No other hub method
   of any scenario changes state (checked). A save already in this state cannot be repaired; start that game again.
 
+## Table play test - A Time of War, Time Travel -> Future Consequences (December 2026)
+
+### 9. "Count the Paradox tokens left on your Experiments" right after "move them to your Quarters" - FIXED
+
+- **Cause:** source order. `TimeEnd1` calls `S_OnEndOfGeneration` with the End of Generation text (which moves the
+  Paradox tokens off the Experiments) and then asks to count the tokens on the Experiments. Unity showed the overlay over
+  the passage; the port showed the popup first, which made the contradiction obvious.
+- **Fix:** `TimeEnd1` first, its End of Generation popup after the count. Checked every other End of Generation popup of
+  the three scenarios: no other screen after one counts something the popup removes (bricks, hearts and Life are kept or
+  tracked by the app).
+
+### 10. Story pages that repeat the next popup, story text only in a hub - FIXED
+
+- `Warwarn` (WARNING) said the same as the End of Generation popup after it (source); merged. A sentence-level compare of
+  every window with its `_0` popup in all three scenarios found no other repeat.
+- The six world descriptions were hub text, and hubs are not narrated. They are now a page of their own. A scan of all
+  hub sections of the three scenarios found no other purely narrative hub text (the rest carries rules).
+- Pages that open with "All players may again view the Storybook" (and the first page after any private page, all
+  scenarios) started the narration while the device was still with one player; a dialog now waits for the players.
+
 ## Checklist for porting / reviewing a scenario
 
 1. **Hub text vs. state** - hub text is formatted when the hub is built. `RunScenarioAction` rebuilds the shown hub
@@ -159,3 +179,8 @@ mirror-mode Martial -> Reign run from a Gen I save.
    start with a single undo entry, so check this in games that reach the round by playing.
 7. **Dynamic tags** - `python tools/tagcheck.py --scenario=<Scenario>` checks computed content indices that are a ternary
    of literals or listed in its `DYNAMIC_VALUES`; add an entry there for every new computed index it prints as DYNAMIC.
+8. **End of Generation text vs. the passage** - Unity shows the End of Generation overlay over its passage. Read both
+   together: a passage that counts or asks about something the End of Generation removes needs the popup after it
+   (finding 9), and a story page that only repeats the popup can go (finding 10).
+9. **Story text in hubs** - hubs are not narrated. Long story text in a hub section belongs on a page of its own
+   (finding 10).

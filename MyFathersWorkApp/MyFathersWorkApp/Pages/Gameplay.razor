@@ -55,7 +55,7 @@
     {
         // Jumps down to the End of Round section of a round page, or to the button that ends a story page (Continue,
         // Reveal, ...). js/transitions.js shows it while that button is out of view.
-        <button type="button" class="end-round-jump" onclick="mfwTransitions.jumpToEndOfRound()">
+        <button type="button" class="mfw-button green end-round-jump" onclick="mfwTransitions.jumpToEndOfRound()">
             <span class="end-round-jump-arrow" aria-hidden="true">↓</span>@jumpLabel
         </button>
     }
@@ -120,7 +120,7 @@
                         string playLabel = pillState == VoicePillState.Replay && !narrationOff
                                                ? "↻ " + GlobalData.GetLocalizedUITag(GlobalTags.Narration_Replay)
                                                : "▶ " + GlobalData.GetLocalizedUITag(GlobalTags.Narration_Play);
-                        <button class="narration-button" @onclick="OnPlayVoiceClicked">@playLabel</button>
+                        <button class="narration-button mfw-button" @onclick="OnPlayVoiceClicked">@playLabel</button>
                         break;
                 }
             </div>
@@ -218,18 +218,27 @@
             @if (hubSection.ShouldShow())
             {
                 bool endSection = endOfRound != null && hubSection.Elements.Contains(endOfRound);
+
+                // The End of Round button replaces the end link, and the half sentence that only leads into it ("When the
+                // round is complete, ")
+                int endIndex  = endSection ? hubSection.Elements.IndexOf(endOfRound!) : -1;
+                int leadIndex = endIndex > 0 && IsEndLinkLead(hubSection.Elements[endIndex - 1]) ? endIndex - 1 : -1;
                 <div class="@(hubSection.Main ? "main-panel" : "section-panel")" id="@(endSection ? "mfw-end-of-round" : null)">
+                    @{ string[] rules = RuleNotes.ForSection(hubSection.TitleTag); }
                     @if (hubSection.Main)
                     {
-                        <h3>@hubSection.Title.InsertImages().ProtectNames(GlobalData).AsMarkup()</h3>
+                        <h3>@hubSection.Title.InsertImages().ProtectNames(GlobalData).AsMarkup()@RuleNoteButton(rules)</h3>
                     }
                     else
                     {
-                        <h4>@hubSection.Title.InsertImages().ProtectNames(GlobalData).AsMarkup()</h4>
+                        <h4>@hubSection.Title.InsertImages().ProtectNames(GlobalData).AsMarkup()@RuleNoteButton(rules)</h4>
                     }
 
-                    @foreach (GameplayElement element in hubSection.Elements)
+                    @for (int e = 0; e < hubSection.Elements.Count; e++)
                     {
+                        GameplayElement element = hubSection.Elements[e];
+                        if (e == endIndex || e == leadIndex) continue;
+
                         if (element.FromNewLine)
                         {
                             <br/>
@@ -249,7 +258,7 @@
 
                     @if (endSection)
                     {
-                        // The same action as the end link, as a button (the link text stays)
+                        // The same action as the end link, as a button in its place
                         Action<GlobalData> endCallback = endOfRound!.Callback!;
                         <button class="mfw-button green end-round-button" @onclick="() => InvokeWindowCallback(endCallback)">@EndOfRoundLabel</button>
                     }
@@ -315,6 +324,33 @@
 
 <RevealPanel Visible="@_ShowReveal" Bid="@_RevealBid" GlobalData="@GlobalData" OnAccept="AcceptReveal" OnCancel="CancelReveal"/>
 
+@if (_RuleNotes != null)
+{
+    // Rules clarifications of a round page section (Shared/RuleNotes.cs); closing goes back to the page
+    <div class="share-again-overlay" @onclick="CloseRuleNotes">
+        <div class="share-again-panel rule-note-panel mfw-parchment mfw-zoom-in" role="dialog" @onclick:stopPropagation="true">
+            @foreach (string rule in _RuleNotes)
+            {
+                <p class="mfw-ink"><b>@((MarkupString)GlobalData.GetLocalizedUITag("Rule_" + rule + "_Title"))</b></p>
+                <p class="mfw-ink">@((MarkupString)GlobalData.GetLocalizedUITag("Rule_" + rule))</p>
+            }
+            <button class="mfw-button green" @onclick="CloseRuleNotes">@GlobalData.GetLocalizedUITag(GlobalTags.Settings_Close)</button>
+        </div>
+    </div>
+}
+
+@if (ShowShareAgain)
+{
+    // The first page everyone sees again after a secret one: its narration starts once the players are gathered round
+    <div class="share-again-overlay">
+        <div class="share-again-panel mfw-parchment mfw-zoom-in" role="dialog" aria-labelledby="share-again-text">
+            <p id="share-again-text" class="mfw-ink"><b>@GlobalData.GetLocalizedUITag(GlobalTags.Gameplay_ShareAgain)</b></p>
+            <p class="mfw-ink">@GlobalData.GetLocalizedUITag(GlobalTags.Gameplay_ShareAgainLead)</p>
+            <button class="mfw-button green" @onclick="OnShareAgainClicked">@GlobalData.GetLocalizedUITag(GlobalTags.Gameplay_ContinueButton)</button>
+        </div>
+    </div>
+}
+
 @if (_BannerKey > 0)
 {
     // Unity ViewSpecialEvent: "SPECIAL EVENT" fades in and out over the new special event window (4.5 s)
@@ -362,6 +398,15 @@
                         .SelectMany(section => section.Elements)
                         .FirstOrDefault(element => element.EndOfRound && element.Callback != null)
             : null;
+
+    // Plain text right before the end link that is no sentence of its own but leads into the link ("When the round is
+    // complete, " + "click here to move to the next round...")
+    private static bool IsEndLinkLead(GameplayElement element)
+    {
+        if (element.Callback != null) return false;
+        string text = System.Text.RegularExpressions.Regex.Replace(element.EnglishContent ?? element.Content, "<[^>]*>", string.Empty).Trim();
+        return text.Length > 0 && !".!?:)\"”…".Contains(text[^1]);
+    }
 
     // The last link of the shown story window that is drawn as a button (LinkButtonTag: Continue, Reveal, Final
     // Scoring, ...), null on other screens and while the vote / bid countdown is open
@@ -800,14 +845,80 @@
     {
         // info.Presented is null while a mirror question is open
         if (_VoiceState != VoiceState.Idle && !ReferenceEquals(info.Presented, _VoiceWindow)) StopVoice();
+        if (_ShareAgainWindow != null && !ReferenceEquals(info.Presented, _ShareAgainWindow)) _ShareAgainWindow = null;
+
+        // Whether the story window before this one was read by one player alone (a hub in between: everyone is back)
+        bool afterPrivate = false;
+        if (info.Presented is GameplayHub) _AfterPrivate = false;
+        else if (info.Presented is GameplayWindow shown && !ReferenceEquals(shown, _TrackedWindow))
+        {
+            afterPrivate   = _AfterPrivate;
+            _AfterPrivate  = Narration.IsPrivate(GlobalData, shown);
+            _TrackedWindow = shown;
+        }
 
         if (info.Presented is not GameplayWindow window || !HasNarration(window) || ReferenceEquals(window, _VoiceWindow)) return;
 
         _VoiceWindow = window;
         _VoicePlayed = false;
         _VoiceState  = VoiceState.Idle;
-        if (info.Change != ScreenChange.None && WillAutoplay(window, info.Suppressed)) StartVoice(true);
+        if (info.Change != ScreenChange.None && WillAutoplay(window, info.Suppressed))
+        {
+            // The device may still be in one player's hands: wait until everyone can see the page
+            if (afterPrivate || OpensToAll(window)) _ShareAgainWindow = window;
+            else StartVoice(true);
+        }
+
         StateHasChanged();
+    }
+
+    // ⓘ after a round page section title that has rules clarifications (Shared/RuleNotes.cs)
+    private string[]? _RuleNotes;
+
+    private RenderFragment RuleNoteButton(string[] rules) => builder =>
+    {
+        if (rules.Length == 0) return;
+        string label = GlobalData.GetLocalizedUITag("Rule_Open");
+        builder.OpenElement(0, "button");
+        builder.AddAttribute(1, "type", "button");
+        builder.AddAttribute(2, "class", "rule-note-button");
+        builder.AddAttribute(3, "aria-label", label);
+        builder.AddAttribute(4, "title", label);
+        builder.AddAttribute(5, "onclick", EventCallback.Factory.Create(this, () => OpenRuleNotes(rules)));
+        builder.AddContent(6, "i");
+        builder.CloseElement();
+    };
+
+    private void OpenRuleNotes(string[] rules)
+    {
+        Audio.PlayClick();
+        _RuleNotes = rules;
+    }
+
+    private void CloseRuleNotes()
+    {
+        Audio.PlayClick();
+        _RuleNotes = null;
+    }
+
+    // "All players may again view the Storybook": the first page everyone sees again after a secret one. Its narration
+    // waits behind a dialog until the players are gathered round (the device was in one player's hands).
+    private bool            _AfterPrivate;     // the last story window shown was private (Narration.IsPrivate)
+    private GameplayWindow? _TrackedWindow;    // the window _AfterPrivate was last updated for
+    private GameplayWindow? _ShareAgainWindow; // the window held behind the dialog
+
+    private bool ShowShareAgain => _ShareAgainWindow != null && ReferenceEquals(_ShareAgainWindow, GlobalData.ActiveWindow) &&
+                                   GlobalData.ActivePopup == null && GlobalData.ActiveInputPopup == null && GlobalData.ActiveMirrorQuestion == null;
+
+    // A page whose own text opens it to everyone again (A Time of War). Narration is English only, so the English text.
+    private static bool OpensToAll(GameplayWindow window) =>
+        window.StoryTexts.Any(story => story.Text.StartsWith("<b>All players may again view the Storybook.", StringComparison.Ordinal));
+
+    private void OnShareAgainClicked()
+    {
+        Audio.PlayClick();
+        _ShareAgainWindow = null;
+        StartVoice(true);
     }
 
     private void StartVoice(bool leadIn)

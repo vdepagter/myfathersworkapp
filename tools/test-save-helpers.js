@@ -151,7 +151,7 @@ window.autoFirst = async (max = 30, len = 400) => {
   for (let i = 0; i < max; i++) {
     const L = links();
     if (!L.length) { out.push("NOLINKS"); break; }
-    if (!document.querySelector(".popup-box") && L.some(x => /next round|end of the Generation/i.test(x)) && L.length <= 2) { out.push("HUB: " + L.join(" | ")); break; }
+    if (!document.querySelector(".popup-box") && L.some(x => /next round|end of the Generation|^end of (round|generation)$/i.test(x)) && L.length <= 3) { out.push("HUB: " + L.join(" | ")); break; }
     out.push("> " + L[0] + "\n" + (await step(L[0])).slice(0, len));
     if (blazorError()) { out.push("BLAZOR ERROR"); break; }
   }

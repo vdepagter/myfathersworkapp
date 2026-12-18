@@ -30,13 +30,15 @@ public static partial class ATimeOfWar
         globalData.ActiveWindow.AddCustomLink(globalData.GetScenarioLocalizedTag("Sabotage_Abstain"), ATOWSabotageNO);
     }
 
-    // Middle Years, Separatists, nothing destroyed yet: the player with the {figure} token decides (nobody may hold it,
-    // as in the source - port map 7, B9)
+    // Middle Years, Separatists, nothing destroyed yet: the player with the {figure} token decides. Nobody holds it when no
+    // player met the gentleman in Generation I (port map 7, B9; Renegade's patch notes list it as fixed, without saying
+    // how): then the player with the fewest VP (Content1, owner's choice Dec 2026).
     private static void ATOWSabotageIntro2(GlobalData globalData)
     {
         globalData.SaveToUndo();
         globalData.ActiveWindow = new GameplayWindow(globalData);
-        globalData.ActiveWindow.AddDefaultContent(content => content.FormatWithReplacement(0, Figure(globalData)));
+        if (Vars(globalData).MetGentleman) globalData.ActiveWindow.AddDefaultContent(content => content.FormatWithReplacement(0, Figure(globalData)));
+        else globalData.ActiveWindow.AddNextContent(1, false, content => content.FormatWithReplacement(0, Figure(globalData)));
         globalData.ActiveWindow.AddOnceYouAreReady(ATOWSabotageIntro2Revealed);
     }
 
@@ -51,12 +53,14 @@ public static partial class ATimeOfWar
         globalData.ActiveWindow.AddCustomLink(globalData.GetScenarioLocalizedTag("Sabotage_Abstain"), ATOWSabotageNO);
     }
 
-    // Middle Years, Separatists, a building fell in the Early Years: the Outpost is the target
+    // Middle Years, Separatists, a building fell in the Early Years: the Outpost is the target (the device goes to the
+    // player with the fewest VP when nobody holds the {figure} token, as in ATOWSabotageIntro2)
     private static void ATOWSabotageIntro2Sep(GlobalData globalData)
     {
         globalData.SaveToUndo();
         globalData.ActiveWindow = new GameplayWindow(globalData);
-        globalData.ActiveWindow.AddDefaultContent(content => content.FormatWithReplacement(0, Figure(globalData)));
+        if (Vars(globalData).MetGentleman) globalData.ActiveWindow.AddDefaultContent(content => content.FormatWithReplacement(0, Figure(globalData)));
+        else globalData.ActiveWindow.AddNextContent(1, false, content => content.FormatWithReplacement(0, Figure(globalData)));
         globalData.ActiveWindow.AddOnceYouAreReady(ATOWSabotageIntro2SepRevealed);
     }
 
